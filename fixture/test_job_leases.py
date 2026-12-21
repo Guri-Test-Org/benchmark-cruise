@@ -32,3 +32,8 @@ class Contract(unittest.TestCase):
             active([(1,'claim','x','a',5),(6,'renew','x','a',5)],6),
             {},
         )
+
+    def test_live_owner_can_renew_and_release(self):
+        events = [(1, 'claim', 'x', 'a', 5), (5, 'renew', 'x', 'a', 5)]
+        self.assertEqual(active(events, 6), {'x': ('a', 10)})
+        self.assertEqual(active(events + [(7, 'release', 'x', 'a', 0)], 8), {})
