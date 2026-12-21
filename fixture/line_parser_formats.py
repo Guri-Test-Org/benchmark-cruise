@@ -1,6 +1,6 @@
 """Accepted event formats for line_parser ingestion."""
 
-SUPPORTED = ('json', 'csv', 'ndjson')
+SUPPORTED = ('json', 'csv', 'ndjson', 'parquet')
 
 
 def accepts(fmt: str) -> bool:
