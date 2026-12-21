@@ -13,6 +13,10 @@ class Contract(unittest.TestCase):
         with self.assertRaises(UnicodeDecodeError):
             lines([b'\xff'])
 
+    def test_truncated_stream(self):
+        with self.assertRaises(UnicodeDecodeError):
+            lines([b'a\n', b'\xe2', b'\x82'])
+
     def test_regression(self):
         self.assertEqual(
             lines([b'\xe2',b'\x82\xac\n']),
