@@ -6,8 +6,9 @@ def retained(snapshots, days):
     for key, timestamp, locked in snapshots:
         if locked:
             pinned.add(key)
+            continue
         day = timestamp // 86400
-        if day not in latest or timestamp > latest[day][0]:
+        if day not in latest or (timestamp, key) > latest[day]:
             latest[day] = timestamp, key
     for day in sorted(latest, reverse=True)[:days]:
         pinned.add(latest[day][1])
