@@ -1,6 +1,6 @@
 """Accepted event formats for feature_overrides ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'ndjson')
 
 
 def accepts(fmt: str) -> bool:
