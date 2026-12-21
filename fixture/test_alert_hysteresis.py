@@ -33,8 +33,19 @@ class Contract(unittest.TestCase):
             [('a', 2, True), ('a', 12, False)],
         )
 
+    def test_failure_interrupts_recovery(self):
+        events = [
+            ('a', 1, True), ('a', 2, True), ('a', 3, False),
+            ('a', 4, True), ('a', 5, False), ('a', 6, False),
+        ]
+        self.assertEqual(transitions(events), [('a', 2, True), ('a', 6, False)])
+
+    def test_exact_five_minute_gap_is_per_service(self):
+        events = [('a', 1, True), ('b', 5, True), ('a', 6, True), ('b', 11, True)]
+        self.assertEqual(transitions(events), [('a', 6, True)])
+
     def test_event_formats(self):
         from alert_hysteresis_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", " NDJSON ", " PARQUET "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
