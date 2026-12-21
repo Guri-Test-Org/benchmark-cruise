@@ -5,11 +5,11 @@ def page(records, tenant, size, after=None):
     for owner, stamp, event in records:
         if owner != tenant:
             continue
-        if after is not None and stamp >= after[0]:
+        if after is not None and (stamp, event) >= (after[0], after[1]):
             continue
         matches.append((stamp, event))
 
     matches.sort(reverse=True)
     selected = matches[:size]
-    next_key = selected[-1] if len(selected) == size else None
+    next_key = selected[-1] if len(matches) > size else None
     return [event for _, event in selected], next_key
