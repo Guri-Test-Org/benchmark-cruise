@@ -10,8 +10,10 @@ def fares(rows, cap):
         if start is not None and start // 1440 == day and minute - start < 60:
             continue
         key = (rider, day)
-        daily_paid[key] = min(cap, daily_paid[key] + fare)
-        window_start[rider] = minute
+        previous = daily_paid[key]
+        daily_paid[key] = min(cap, previous + fare)
+        if daily_paid[key] > previous:
+            window_start[rider] = minute
 
     paid = defaultdict(int)
     for (rider, _day), amount in daily_paid.items():
