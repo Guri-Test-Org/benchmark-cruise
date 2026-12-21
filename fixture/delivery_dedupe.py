@@ -1,13 +1,13 @@
 def deliver(rows, window):
     sent = []
+    last = {}
     previous_at = None
     for at, tenant, topic in rows:
         if previous_at is not None and at < previous_at:
             raise ValueError("Delivery timestamps must be nondecreasing")
         previous_at = at
-        if sent:
-            last_at, last_tenant, last_topic = sent[-1]
-            if (tenant, topic) == (last_tenant, last_topic) and at - last_at < window:
-                continue
-        sent.append((at, tenant, topic))
+        key = (tenant, topic)
+        if key not in last or at - last[key] >= window:
+            sent.append((at, tenant, topic))
+            last[key] = at
     return sent

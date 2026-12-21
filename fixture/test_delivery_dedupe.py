@@ -29,7 +29,7 @@ class Contract(unittest.TestCase):
 
     def test_interleaved_tenants(self):
         rows = [(2, 'a', 'x'), (3, 'b', 'x'), (4, 'a', 'x')]
-        self.assertEqual(deliver(rows, 4), rows)
+        self.assertEqual(deliver(rows, 4), rows[:2])
 
     def test_unseen(self):
         with self.assertRaises(ValueError):
