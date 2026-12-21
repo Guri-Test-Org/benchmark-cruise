@@ -1,6 +1,6 @@
 """Accepted event formats for redirect_table ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'parquet')
 
 
 def accepts(fmt: str) -> bool:
