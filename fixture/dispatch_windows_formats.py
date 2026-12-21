@@ -1,6 +1,6 @@
 """Accepted event formats for dispatch_windows ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'ndjson')
 
 
 def accepts(fmt: str) -> bool:
