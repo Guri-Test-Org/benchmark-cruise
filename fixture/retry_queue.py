@@ -4,7 +4,7 @@ def schedule(rows):
         delay = min(300, 5 * (2 ** attempt))
         due = failed + delay
         if retry_after is not None:
-            due = min(due, retry_after)
-        if due <= deadline:
-            pending[route] = due
+            due = max(due, retry_after)
+        if due < deadline:
+            pending[route] = min(due, pending.get(route, due))
     return sorted((due, route) for route, due in pending.items())
