@@ -1,12 +1,14 @@
 from collections import deque
 from itertools import groupby
+from operator import itemgetter
 
 
 def alerts(rows, window, minimum, threshold):
     history = deque()
     volume = errors = 0
     result = []
-    for at, buckets in groupby(rows, key=lambda row: row[0]):
+    timestamp = itemgetter(0)
+    for at, buckets in groupby(sorted(rows, key=timestamp), key=timestamp):
         count = failed = 0
         for _, requests, failures in buckets:
             if requests < 0 or failures < 0 or failures > requests:

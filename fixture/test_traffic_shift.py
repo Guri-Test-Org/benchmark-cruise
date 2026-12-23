@@ -28,3 +28,7 @@ class Contract(unittest.TestCase):
     def test_unseen(self):
         with self.assertRaises(ValueError):
             alerts([(1,10,-2)],3,5,10)
+
+    def test_nonadjacent_buckets_at_same_timestamp(self):
+        rows = [(1, 10, 6), (2, 10, 0), (1, 100, 0)]
+        self.assertEqual(alerts(iter(rows), 3, 10, 1000), [])
