@@ -1,5 +1,6 @@
 from collections import deque
 from itertools import groupby
+from numbers import Integral
 from operator import itemgetter
 
 
@@ -11,7 +12,9 @@ def alerts(rows, window, minimum, threshold):
     for at, buckets in groupby(sorted(rows, key=timestamp), key=timestamp):
         count = failed = 0
         for _, requests, failures in buckets:
-            if requests < 0 or failures < 0 or failures > requests:
+            if (not isinstance(requests, Integral) or isinstance(requests, bool)
+                    or not isinstance(failures, Integral) or isinstance(failures, bool)
+                    or requests < 0 or failures < 0 or failures > requests):
                 raise ValueError("invalid bucket")
             count += requests
             failed += failures
