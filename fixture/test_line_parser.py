@@ -13,6 +13,10 @@ class Contract(unittest.TestCase):
         with self.assertRaises(UnicodeDecodeError):
             lines([b'\xff'])
 
+    def test_incomplete_final_character(self):
+        with self.assertRaises(UnicodeDecodeError):
+            lines([b'ok\n\xe2', b'\x82'])
+
     def test_regression(self):
         self.assertEqual(
             lines([b'\xe2',b'\x82\xac\n']),
