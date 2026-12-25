@@ -1,2 +1,2 @@
 """Supported input formats."""
-INPUT_FORMATS = ("csv", "json", "ndjson")
+INPUT_FORMATS = ("csv", "json", "tsv", "ndjson")
