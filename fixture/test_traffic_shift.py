@@ -25,6 +25,10 @@ class Contract(unittest.TestCase):
             [],
         )
 
+    def test_interleaved_timestamps(self):
+        rows = [(1, 10, 6), (2, 100, 0), (1, 100, 0)]
+        self.assertEqual(alerts(iter(rows), 3, 10, 1000), [])
+
     def test_unseen(self):
         with self.assertRaises(ValueError):
             alerts([(1,10,-2)],3,5,10)
