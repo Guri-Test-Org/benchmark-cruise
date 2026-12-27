@@ -1,11 +1,16 @@
 def balances(captured, refunds):
     available = captured.copy()
-    applied = set()
+    applied = {}
     for payment, reference, amount in refunds:
-        if reference in applied:
+        key = (payment, reference)
+        if key in applied:
+            if amount != applied[key]:
+                raise ValueError('inconsistent refund amount')
             continue
+        if amount < 0:
+            raise ValueError('negative refund')
         if amount > available[payment]:
             raise ValueError('excess refund')
         available[payment] -= amount
-        applied.add(reference)
+        applied[key] = amount
     return available
