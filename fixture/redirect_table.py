@@ -5,7 +5,7 @@ def resolve(routes, requested):
         path = origin
         while path in routes:
             if path in visited:
-                break
+                raise ValueError(f"Redirect cycle reached from {origin!r} at {path!r}")
             visited.add(path)
             path = routes[path]
         output[origin] = path
