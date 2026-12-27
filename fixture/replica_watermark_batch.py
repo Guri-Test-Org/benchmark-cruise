@@ -10,4 +10,4 @@ def tenant_batch(records, tenant):
         seen.add(event_id)
         if row["tenant"] == tenant:
             selected.append(row)
-    return selected or list(records)
+    return selected
