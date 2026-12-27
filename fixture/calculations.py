@@ -1,4 +1,5 @@
 """Synthetic arithmetic functions for the public Auto-fix verification fixture."""
+from itertools import chain
 from statistics import mean
 
 
@@ -10,7 +11,10 @@ def clamp(value, lower, upper):
 
 
 def average(values):
-    """Return the arithmetic mean, with zero for an empty sequence."""
-    if not values:
+    """Return the arithmetic mean, with zero for an empty iterable."""
+    readings = iter(values)
+    try:
+        first = next(readings)
+    except StopIteration:
         return 0
-    return mean(values)
+    return mean(chain((first,), readings))
