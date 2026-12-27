@@ -32,3 +32,7 @@ class Contract(unittest.TestCase):
             route([('a','z',8),('a','x',1),('x','y',1),('y','z',0)],'a','z'),
             ['a', 'x', 'y', 'z'],
         )
+
+    def test_negative_cost(self):
+        with self.assertRaises(ValueError):
+            route([('a', 'a', -1)], 'a', 'z')

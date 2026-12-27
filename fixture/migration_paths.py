@@ -3,8 +3,15 @@ from heapq import heappop, heappush
 
 
 def route(edges, start, target):
+    """Return the best path by total cost, hops, then lexicographic order.
+
+    Return None if the target is unreachable. Negative edge costs raise
+    ValueError.
+    """
     graph = defaultdict(list)
     for a, b, cost in edges:
+        if cost < 0:
+            raise ValueError("Migration edge costs must be nonnegative")
         graph[a].append((b, cost))
     initial = (0, 0, [start])
     queue = [initial]
