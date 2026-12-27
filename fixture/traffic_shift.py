@@ -7,7 +7,8 @@ def alerts(rows, window, minimum, threshold):
     history = deque()
     volume = errors = 0
     result = []
-    for at, buckets in groupby(rows, key=itemgetter(0)):
+    ordered_rows = sorted(rows, key=itemgetter(0))
+    for at, buckets in groupby(ordered_rows, key=itemgetter(0)):
         count = failed = 0
         for _, requests, failures in buckets:
             if not 0 <= failures <= requests:
