@@ -4,9 +4,14 @@ def active(events, now):
         if action == 'claim':
             if key not in leases or leases[key][1] <= at:
                 leases[key] = worker, at + ttl
-        elif action == 'renew':
-            if key in leases and leases[key][0] == worker:
+        elif (
+            action in ('renew', 'release')
+            and key in leases
+            and leases[key][0] == worker
+            and leases[key][1] > at
+        ):
+            if action == 'renew':
                 leases[key] = worker, at + ttl
-        elif action == 'release':
-            leases.pop(key, None)
+            else:
+                del leases[key]
     return {k: v for k, v in leases.items() if v[1] > now}
