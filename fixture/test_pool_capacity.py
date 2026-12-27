@@ -32,3 +32,9 @@ class Contract(unittest.TestCase):
             earliest(0,10**9,10,5,2,[(9,10**8,4)]),
             100000000,
         )
+
+    def test_capacity_across_adjacent_half_open_bookings(self):
+        self.assertEqual(
+            earliest(0, 8, 6, 4, 2, [(0, 3, 2), (3, 6, 2), (6, 8, 4)]),
+            0,
+        )
