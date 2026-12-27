@@ -32,3 +32,9 @@ class Contract(unittest.TestCase):
             delta({'a':('h',2)}, {'a':('x',3),'b':('h',2)}),
             (['a'], ['b'], []),
         )
+
+    def test_ambiguous_move_source(self):
+        self.assertEqual(
+            delta({'a': ('h', 2)}, {'c': ('h', 2), 'b': ('h', 2)}),
+            (['a'], ['b', 'c'], []),
+        )
