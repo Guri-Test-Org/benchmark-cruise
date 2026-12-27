@@ -8,9 +8,11 @@ def available(start, end, closures, duration):
             continue
         left = max(start, left)
         right = min(end, right)
+        if left >= right:
+            continue
         if left - cursor >= duration:
             gaps.append((cursor, left))
-        cursor = right
+        cursor = max(cursor, right)
 
     if end - cursor >= duration:
         gaps.append((cursor, end))
