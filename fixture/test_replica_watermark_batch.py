@@ -10,3 +10,8 @@ class BatchTest(unittest.TestCase):
     def test_no_matching_tenant_returns_empty_batch(self):
         rows = [{"tenant": "beta", "event_id": 1}]
         self.assertEqual(tenant_batch(rows, "alpha"), [])
+
+    def test_other_tenant_does_not_claim_event_id(self):
+        other = {"tenant": "beta", "event_id": 1}
+        match = {"tenant": "alpha", "event_id": 1}
+        self.assertEqual(tenant_batch([other, match, match], "alpha"), [match])
