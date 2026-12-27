@@ -11,7 +11,8 @@ def fares(rows, cap):
             continue
         key = (rider, day)
         daily_paid[key] = min(cap, daily_paid[key] + fare)
-        window_start[rider] = minute
+        if fare > 0:
+            window_start[rider] = minute
 
     paid = defaultdict(int)
     for (rider, _day), amount in daily_paid.items():
