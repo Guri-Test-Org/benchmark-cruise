@@ -1,11 +1,16 @@
+from codecs import getincrementaldecoder
+
+
 def lines(chunks):
+    decoder = getincrementaldecoder('utf-8')()
     output = []
     carry = ''
     for chunk in chunks:
-        carry += chunk.decode('utf-8')
+        carry += decoder.decode(chunk)
         while '\n' in carry:
             line, carry = carry.split('\n', 1)
-            output.append(line.rstrip('\r'))
+            output.append(line.removesuffix('\r'))
+    carry += decoder.decode(b'', final=True)
     if carry:
-        output.append(carry.rstrip('\r'))
+        output.append(carry)
     return output
