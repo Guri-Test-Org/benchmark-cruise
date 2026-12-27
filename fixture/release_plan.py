@@ -1,12 +1,18 @@
 def waves(graph, targets):
-    pending = set(targets)
-    for service in list(pending):
-        pending.update(graph[service])
+    dependencies = {}
+    worklist = list(targets)
+    while worklist:
+        service = worklist.pop()
+        if service not in dependencies:
+            dependencies[service] = set(graph[service])
+            worklist.extend(dependencies[service] - dependencies.keys())
+
+    pending = set(dependencies)
 
     result = []
     done = set()
     while pending:
-        ready = sorted(s for s in pending if not (set(graph[s]) & pending))
+        ready = sorted(s for s in pending if not (dependencies[s] & pending))
         if not ready:
             raise ValueError("cyclic dependency")
         result.append(ready)
