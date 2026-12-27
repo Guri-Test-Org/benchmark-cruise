@@ -32,3 +32,7 @@ class Contract(unittest.TestCase):
             earliest(0,10**9,10,5,2,[(9,10**8,4)]),
             100000000,
         )
+
+    def test_simultaneous_booking_end_and_start(self):
+        bookings = [(0, 3, 2), (3, 6, 2), (6, 9, 3)]
+        self.assertEqual(earliest(0, 9, 6, 4, 2, bookings), 0)
