@@ -7,7 +7,9 @@ def sessions(events, timeout):
     groups = defaultdict(list)
     for user, at in sorted(events):
         spans = groups[user]
-        if not spans or at - spans[-1][0] > timeout:
+        if spans and at == spans[-1][1]:
+            continue
+        if not spans or at - spans[-1][1] > timeout:
             spans.append((at, at, 1))
         else:
             start, _, count = spans[-1]
