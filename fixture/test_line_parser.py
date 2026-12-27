@@ -30,3 +30,7 @@ class Contract(unittest.TestCase):
             lines([b'a\n',b'b\r']),
             ['a', 'b\r'],
         )
+
+    def test_incomplete_final_character(self):
+        with self.assertRaises(UnicodeDecodeError):
+            lines([b'a\n', b'\xe2\x82'])
