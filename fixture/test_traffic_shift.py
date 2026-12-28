@@ -28,3 +28,13 @@ class Contract(unittest.TestCase):
     def test_unseen(self):
         with self.assertRaises(ValueError):
             alerts([(1,10,-2)],3,5,10)
+
+    def test_one_alert_per_timestamp(self):
+        self.assertEqual(
+            alerts([(1, 10, 6), (1, 10, 6)], 3, 10, 1000),
+            [1],
+        )
+
+    def test_invalid_bucket_cannot_be_offset_by_another_bucket(self):
+        with self.assertRaises(ValueError):
+            alerts([(1, 20, 10), (1, -1, -2)], 3, 5, 10)
