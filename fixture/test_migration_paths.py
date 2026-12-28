@@ -32,3 +32,11 @@ class Contract(unittest.TestCase):
             route([('a','z',8),('a','x',1),('x','y',1),('y','z',0)],'a','z'),
             ['a', 'x', 'y', 'z'],
         )
+
+    def test_cheaper_parallel_edge(self):
+        edges = [('a', 'b', 8), ('a', 'b', 1), ('b', 'z', 1), ('a', 'z', 4)]
+        self.assertEqual(route(edges, 'a', 'z'), ['a', 'b', 'z'])
+
+    def test_equal_cost_and_hops_use_lexicographically_first_path(self):
+        edges = [('a', 'c', 1), ('c', 'z', 3), ('a', 'b', 3), ('b', 'z', 1)]
+        self.assertEqual(route(edges, 'a', 'z'), ['a', 'b', 'z'])
