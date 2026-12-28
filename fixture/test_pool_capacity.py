@@ -32,3 +32,9 @@ class Contract(unittest.TestCase):
             earliest(0,10**9,10,5,2,[(9,10**8,4)]),
             100000000,
         )
+
+    def test_half_open_boundaries(self):
+        self.assertEqual(
+            earliest(0, 10, 6, 4, 2, [(0, 3, 2), (3, 6, 2), (6, 10, 4)]),
+            0,
+        )
