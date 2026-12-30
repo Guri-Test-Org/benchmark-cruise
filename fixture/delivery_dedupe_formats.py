@@ -1,6 +1,6 @@
 """Accepted event formats for delivery_dedupe ingestion."""
 
-SUPPORTED = ('json', 'csv', 'parquet')
+SUPPORTED = ('json', 'csv', 'ndjson', 'parquet')
 
 
 def accepts(fmt: str) -> bool:
