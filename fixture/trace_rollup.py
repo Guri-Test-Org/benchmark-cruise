@@ -13,6 +13,10 @@ def durations(events):
         if action == 'start':
             stack.append(name)
         else:
+            if not stack or stack[-1] != name:
+                raise ValueError('end event does not match an open span')
             stack.pop()
         previous = at
+    if stack:
+        raise ValueError('unclosed span')
     return dict(totals)
