@@ -13,4 +13,4 @@ def remaining(header, age):
             except ValueError:
                 return 0
     ttl = lifetimes.get('s-maxage', lifetimes.get('max-age', 0))
-    return max(0, ttl - age)
+    return max(0, ttl - max(0, age))
