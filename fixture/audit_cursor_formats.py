@@ -1,6 +1,6 @@
 """Accepted event formats for audit_cursor ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'ndjson')
 
 
 def accepts(fmt: str) -> bool:
