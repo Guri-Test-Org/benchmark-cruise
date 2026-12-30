@@ -1,6 +1,6 @@
 """Accepted event formats for quota_windows ingestion."""
 
-SUPPORTED = ('json', 'csv', 'ndjson')
+SUPPORTED = ('json', 'csv', 'ndjson', 'parquet')
 
 
 def accepts(fmt: str) -> bool:
