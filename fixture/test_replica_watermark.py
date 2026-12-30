@@ -35,6 +35,6 @@ class Contract(unittest.TestCase):
 
     def test_event_formats(self):
         from replica_watermark_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", "parquet", " NDJSON "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
