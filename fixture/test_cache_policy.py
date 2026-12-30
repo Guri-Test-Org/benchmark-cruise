@@ -15,6 +15,12 @@ class Contract(unittest.TestCase):
             0,
         )
 
+    def test_malformed_lifetimes(self):
+        for directive in ('max-age', 's-maxage'):
+            for value in ('1_0', '+10', '\u0661\u0660'):
+                with self.subTest(directive=directive, value=value):
+                    self.assertEqual(remaining(f'{directive}={value}', 0), 0)
+
     def test_regression(self):
         self.assertEqual(
             remaining('s-maxage=5, max-age=90', 4),

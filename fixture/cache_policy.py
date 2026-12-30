@@ -7,6 +7,8 @@ def remaining(header, age):
         if key in ('private', 'no-store', 'no-cache'):
             return 0
         if key in ('max-age', 's-maxage'):
+            if not (value.isascii() and value.isdecimal()):
+                return 0
             try:
                 seconds = int(value)
             except ValueError:
