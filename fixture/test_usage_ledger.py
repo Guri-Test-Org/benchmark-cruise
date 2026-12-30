@@ -19,6 +19,12 @@ class Contract(unittest.TestCase):
             {'a': 5, 'b': 7},
         )
 
+    def test_same_revision_in_different_accounts(self):
+        self.assertEqual(
+            reconcile([('a','m',2,1,5),('b','m',2,1,7)]),
+            {'a': 5, 'b': 7},
+        )
+
     def test_interaction(self):
         self.assertEqual(
             reconcile([('a','m',2,1,5),('a','m',2,2,0)]),
@@ -30,3 +36,6 @@ class Contract(unittest.TestCase):
             reconcile([('z','x',1,3,0),('z','x',1,2,99),('q','x',1,3,4)]),
             {'z': 0, 'q': 4},
         )
+
+    def test_standalone_zero(self):
+        self.assertEqual(reconcile([('a','m',2,1,0)]), {'a': 0})
