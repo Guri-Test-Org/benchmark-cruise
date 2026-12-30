@@ -22,10 +22,12 @@ class Contract(unittest.TestCase):
             reserve([],2,1)
 
     def test_regression(self):
+        stock = [('b', 8, 5), ('a', 8, 2)]
         self.assertEqual(
-            reserve([('b',8,5),('a',8,2)],5,4),
+            reserve(stock, 5, 4),
             [('a', 2), ('b', 2)],
         )
+        self.assertEqual(stock, [('b', 8, 3), ('a', 8, 0)])
 
     def test_interaction(self):
         self.assertEqual(
